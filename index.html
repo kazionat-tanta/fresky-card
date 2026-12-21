@@ -436,16 +436,31 @@
     }
     c.fillText(HEAD, CARD_W/2, 985);
 
-    // wish
+    // wish: shrink a little if that avoids a lone emoji on its own line
     c.fillStyle = "#24322F";
-    c.font = '700 42px Cairo, system-ui, sans-serif';
-    var lines = wrapText(c, WISHES[wishIndex], 820);
+    var wishText = WISHES[wishIndex];
+    var lines = null, wishSize = 42, lh = 58;
+    for (var ws = 42; ws >= 32; ws -= 2){
+      c.font = '700 ' + ws + 'px Cairo, system-ui, sans-serif';
+      var ls = wrapText(c, wishText, 820);
+      var tail = ls[ls.length - 1].trim();
+      var loneEmoji = ls.length > 1 && !/[\u0600-\u06FF0-9A-Za-z]/.test(tail);
+      if (!loneEmoji && ls.length <= 2){
+        lines = ls; wishSize = ws; lh = Math.round(ws * 1.38);
+        break;
+      }
+    }
+    if (!lines){
+      wishSize = 42; lh = 58;
+      c.font = '700 42px Cairo, system-ui, sans-serif';
+      lines = wrapText(c, wishText, 820);
+    }
     var y = 1075;
     var last = y;
     for (var i=0;i<lines.length && i<3;i++){
       c.fillText(lines[i], CARD_W/2, y);
       last = y;
-      y += 58;
+      y += lh;
     }
 
     // divider dots
