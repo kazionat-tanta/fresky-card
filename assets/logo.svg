@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-label="فريسكي">
+  <rect x="0" y="0" width="640" height="200" rx="34" fill="none"/>
+  <circle cx="96" cy="100" r="64" fill="#E8402A"/>
+  <text x="96" y="128" font-family="Cairo, system-ui, sans-serif" font-size="62" font-weight="900" fill="#fff" text-anchor="middle">F</text>
+  <text x="186" y="124" font-family="Cairo, system-ui, sans-serif" font-size="88" font-weight="900" fill="#E8402A">فريسكي</text>
+  <text x="470" y="118" font-family="Cairo, system-ui, sans-serif" font-size="34" font-weight="700" fill="#F2A03D" letter-spacing="4">FRESKY</text>
+</svg>

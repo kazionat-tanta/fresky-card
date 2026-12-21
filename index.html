@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E8402A">
+<title>فريسكي — كارت السيلفي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#E8402A;
+    --brand-2:#FFC93C;
+    --deep:#3A1F17;
+    --cream:#FFF9F0;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    background:
+      radial-gradient(120% 80% at 15% 0%,#FFE08A 0%,rgba(255,224,138,0) 60%),
+      radial-gradient(100% 70% at 90% 100%,#FF9A6B 0%,rgba(255,154,107,0) 55%),
+      linear-gradient(170deg,#FFC93C 0%,#FF9A3D 45%,#E8402A 100%);
+    color:var(--deep);
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    overflow-x:hidden;
+  }
+  .app{width:100%;max-width:520px}
+  .screen{display:none;animation:pop .28s ease}
+  .screen.on{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .panel{
+    background:var(--cream);
+    border-radius:32px;
+    padding:28px 22px 24px;
+    box-shadow:0 24px 60px rgba(58,31,23,.28), 0 2px 0 rgba(255,255,255,.7) inset;
+    text-align:center;
+  }
+  .logoWrap{display:flex;justify-content:center;margin-bottom:14px;min-height:76px;align-items:center}
+  .logoWrap img{max-width:230px;max-height:86px;object-fit:contain;display:block}
+  .logoText{font-weight:900;font-size:44px;color:var(--brand);letter-spacing:-1px}
+  h1{font-size:29px;line-height:1.35;margin:6px 0 8px;font-weight:900}
+  h1 span{color:var(--brand)}
+  p.sub{font-size:16px;line-height:1.7;margin:0 0 22px;color:#6B4A3E}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;border:0;border-radius:20px;
+    padding:17px 18px;font-family:inherit;font-size:19px;font-weight:900;
+    cursor:pointer;transition:transform .12s ease, filter .12s ease;
+    color:#fff;background:var(--brand);
+    box-shadow:0 10px 22px rgba(232,64,42,.32);
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{
+    background:#fff;color:var(--brand);border:2px solid rgba(232,64,42,.25);
+    box-shadow:0 6px 16px rgba(58,31,23,.08);margin-top:12px;
+  }
+  .btn.yellow{background:linear-gradient(180deg,#FFD34E,#FFB01F);color:#5A2A12;box-shadow:0 10px 22px rgba(255,176,31,.35)}
+  .btn:disabled{opacity:.55;filter:saturate(.6)}
+  .btn.small{font-size:16px;padding:13px 14px;border-radius:16px}
+  .row{display:flex;gap:10px}
+  .row > *{flex:1}
+  .foot{font-size:12.5px;color:#8A6252;margin-top:16px;line-height:1.6}
+
+  /* camera */
+  .camWrap{position:relative;background:#1b1310;border-radius:28px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 24px 60px rgba(58,31,23,.35)}
+  #video{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1)}
+  #video.nomirror{transform:none}
+  .camHint{position:absolute;inset-inline:0;bottom:12px;text-align:center;color:#fff;font-size:13.5px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.6);padding:0 12px}
+  .camBar{display:flex;gap:10px;margin-top:14px}
+  .shutter{
+    flex:1;border:0;border-radius:22px;padding:18px;font-family:inherit;font-size:20px;font-weight:900;color:#fff;
+    background:var(--brand);box-shadow:0 10px 22px rgba(232,64,42,.35);cursor:pointer;
+  }
+  .iconBtn{
+    width:60px;border:0;border-radius:22px;background:#fff;color:var(--brand);font-size:22px;cursor:pointer;
+    box-shadow:0 6px 16px rgba(58,31,23,.12);display:flex;align-items:center;justify-content:center;
+  }
+  /* result */
+  .cardFrame{
+    border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(58,31,23,.3);
+    margin-bottom:14px;
+  }
+  #card{width:100%;display:block;height:auto}
+  .actions{display:flex;flex-direction:column;gap:10px}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+    background:#2B1710;color:#fff;font-size:15px;font-weight:700;
+    padding:13px 18px;border-radius:16px;max-width:88vw;text-align:center;
+    opacity:0;pointer-events:none;transition:all .25s ease;z-index:50;line-height:1.6;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 1) intro -->
+  <section id="screen-intro" class="screen on">
+    <div class="panel">
+      <div class="logoWrap" id="logoWrap">
+        <img id="introLogo" src="assets/logo.png" alt="فريسكي">
+      </div>
+      <h1>خد سيلفي… <span>واطلع كارت من فريسكي</span> 🎉</h1>
+      <p class="sub">صوّر نفسك، وإحنا نحط صورتك مع لوجو فريسكي في كارت مبهج، تكتب عليه تهنئة وتاخده معاك أو تبعته لحد تحبه.</p>
+      <button class="btn" id="btnCam" type="button">📸 افتح الكاميرا وخد سيلفي</button>
+      <button class="btn ghost" id="btnUpload" type="button">ارفع صورة من معرضك</button>
+      <div class="foot">الصورة بتتعمل على تليفونك — مش بتترفع على أي سيرفر.</div>
+    </div>
+  </section>
+
+  <!-- 2) camera -->
+  <section id="screen-camera" class="screen">
+    <div class="camWrap">
+      <video id="video" playsinline autoplay muted></video>
+      <div class="camHint">خلي وشك في النص واضغط «خد الصورة»</div>
+    </div>
+    <div class="camBar">
+      <button class="iconBtn" id="btnFlip" type="button" aria-label="الكاميرا التانية">🔄</button>
+      <button class="shutter" id="btnSnap" type="button">خد الصورة</button>
+      <button class="iconBtn" id="btnCancelCam" type="button" aria-label="إلغاء">✕</button>
+    </div>
+  </section>
+
+  <!-- 3) result -->
+  <section id="screen-result" class="screen">
+    <div class="cardFrame"><canvas id="card" width="1080" height="1350"></canvas></div>
+    <div class="actions">
+      <div class="row">
+        <button class="btn" id="btnShare" type="button">📤 ابعتها</button>
+        <button class="btn yellow" id="btnSave" type="button">⬇️ احفظها</button>
+      </div>
+      <div class="row">
+        <button class="btn ghost small" id="btnWish" type="button">✨ غيّر التهنئة</button>
+        <button class="btn ghost small" id="btnRetake" type="button">🔄 صورة تانية</button>
+      </div>
+    </div>
+    <div class="foot" style="color:#FFE9D9;text-align:center">كارت من <b>فريسكي</b> — شاركنا سيلفيك 😄</div>
+  </section>
+</div>
+
+<input type="file" id="fileInput" accept="image/*" style="display:none">
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CARD_W = 1080, CARD_H = 1350;
+  var WISHES = [
+    "كل يوم معاك فيه حاجة حلوة تستاهل تبتسم 😄",
+    "ربنا يسعدك ويبعد عنك كل زعل 🤍",
+    "خليك دايمًا مبسوط… إنت تستاهل 🌟",
+    "ضحكتك أحلى حاجة في اليوم 😁",
+    "يومك يكون مليان فرح وحاجات طيبة 🎈",
+    "عقبال ما نباركلك في حاجة كبيرة 🎉",
+    "إنت الضيف اللي بيسعدنا… بألف هنا 🤍",
+    "خد نفس عميق… وابتسم، إحنا مبسوطين بيك 💛"
+  ];
+
+  var canvas = document.getElementById("card");
+  var ctx = canvas.getContext("2d");
+  var video = document.getElementById("video");
+  var fileInput = document.getElementById("fileInput");
+
+  var stream = null;
+  var facing = "user";
+  var photo = null;          // canvas or image
+  var wishIndex = Math.floor(Math.random() * WISHES.length);
+  var logo = null;           // Image or null
+  var busy = false;
+
+  /* ---------- helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  function show(name){
+    var screens = document.querySelectorAll(".screen");
+    for (var i=0;i<screens.length;i++) screens[i].classList.remove("on");
+    $("screen-" + name).classList.add("on");
+    window.scrollTo(0,0);
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 3400);
+  }
+
+  /* ---------- logo: assets/logo.png wins, then assets/logo.svg, else text ---------- */
+  function loadLogo(cb){
+    var img = new Image();
+    img.onload = function(){ logo = img; cb(); };
+    img.onerror = function(){
+      var svg = new Image();
+      svg.onload = function(){ logo = svg; cb(); };
+      svg.onerror = function(){ logo = null; cb(); };
+      svg.src = "assets/logo.svg";
+    };
+    img.src = "assets/logo.png";
+  }
+
+  // intro logo element fallback
+  (function(){
+    var el = $("introLogo");
+    el.onerror = function(){
+      if (el.src.indexOf("logo.svg") === -1){ el.src = "assets/logo.svg"; }
+      else { el.style.display = "none"; $("logoWrap").innerHTML = '<div class="logoText">فريسكي</div>'; }
+    };
+  })();
+
+  /* ---------- camera ---------- */
+  function stopStream(){
+    if (stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+    video.srcObject = null;
+  }
+
+  function openCamera(){
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      toast("المتصفح مش بيدعم الكاميرا — ارفع صورة من معرضك");
+      fileInput.click();
+      return;
+    }
+    if (stream) stopStream();
+    var constraints = { audio:false, video:{ facingMode: facing, width:{ideal:1600}, height:{ideal:1600} } };
+    navigator.mediaDevices.getUserMedia(constraints).then(function(s){
+      stream = s;
+      video.srcObject = s;
+      video.classList.toggle("nomirror", facing !== "user");
+      var p = video.play();
+      if (p && p.catch) p.catch(function(){});
+      show("camera");
+    }).catch(function(err){
+      var name = (err && err.name) || "";
+      if (name === "NotAllowedError" || name === "SecurityError"){
+        toast("محتاجين إذن الكاميرا. من إعدادات المتصفح اسمح بالكاميرا، أو ارفع صورة من معرضك.");
+      } else if (name === "NotFoundError" || name === "OverconstrainedError"){
+        toast("مفيش كاميرا متاحة — ارفع صورة من معرضك");
+      } else {
+        toast("مش قادرين نفتح الكاميرا — ارفع صورة من معرضك");
+      }
+      fileInput.click();
+    });
+  }
+
+  function snap(){
+    if (!video.videoWidth){ toast("استنى ثانية… الكاميرا لسه بتفتح"); return; }
+    var vw = video.videoWidth, vh = video.videoHeight;
+    var scale = Math.min(1, 1600 / Math.max(vw, vh));
+    var c = document.createElement("canvas");
+    c.width = Math.round(vw * scale);
+    c.height = Math.round(vh * scale);
+    var cx = c.getContext("2d");
+    if (facing === "user"){
+      cx.translate(c.width, 0);
+      cx.scale(-1, 1);
+    }
+    cx.drawImage(video, 0, 0, c.width, c.height);
+    photo = c;
+    stopStream();
+    render();
+  }
+
+  /* ---------- file input ---------- */
+  fileInput.addEventListener("change", function(){
+    var f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){ photo = img; render(); };
+      img.onerror = function(){ toast("الصورة مش مقروءة — جرّب صورة تانية"); };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(f);
+    fileInput.value = "";
+  });
+
+  /* ---------- drawing ---------- */
+  function roundRect(c, x, y, w, h, r){
+    c.beginPath();
+    c.moveTo(x+r, y);
+    c.lineTo(x+w-r, y);
+    c.quadraticCurveTo(x+w, y, x+w, y+r);
+    c.lineTo(x+w, y+h-r);
+    c.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+    c.lineTo(x+r, y+h);
+    c.quadraticCurveTo(x, y+h, x, y+h-r);
+    c.lineTo(x, y+r);
+    c.quadraticCurveTo(x, y, x+r, y);
+    c.closePath();
+  }
+
+  // deterministic pseudo random for confetti
+  function mulberry(seed){
+    return function(){
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function drawConfetti(c){
+    var rnd = mulberry(20261221);
+    var colors = ["#E8402A","#FFC93C","#FF8A3D","#FF6F91","#4CC9A7","#7B61FF"];
+    for (var i=0;i<46;i++){
+      var x = rnd()*CARD_W, y = rnd()*CARD_H;
+      var col = colors[Math.floor(rnd()*colors.length)];
+      var kind = Math.floor(rnd()*3);
+      c.save();
+      c.globalAlpha = 0.5 + rnd()*0.4;
+      c.fillStyle = col;
+      c.translate(x,y);
+      c.rotate(rnd()*Math.PI);
+      if (kind === 0){
+        c.beginPath(); c.arc(0,0, 6 + rnd()*11, 0, Math.PI*2); c.fill();
+      } else if (kind === 1){
+        roundRect(c, -9, -4, 18 + rnd()*10, 8, 4); c.fill();
+      } else {
+        c.lineWidth = 7; c.strokeStyle = col; c.lineCap = "round";
+        c.beginPath(); c.moveTo(-9,0); c.lineTo(9,0); c.moveTo(0,-9); c.lineTo(0,9); c.stroke();
+      }
+      c.restore();
+    }
+  }
+
+  function drawCoverPhoto(c, img, cx, cy, radius){
+    var iw = img.width, ih = img.height;
+    var side = Math.min(iw, ih);
+    var sx = (iw - side)/2, sy = (ih - side)/2;
+    // bias crop slightly to the upper part for portraits/selfies
+    sy = Math.max(0, sy - side*0.06);
+    c.save();
+    c.beginPath();
+    c.arc(cx, cy, radius, 0, Math.PI*2);
+    c.closePath();
+    c.clip();
+    c.drawImage(img, sx, sy, side, side, cx-radius, cy-radius, radius*2, radius*2);
+    c.restore();
+  }
+
+  function wrapText(c, text, maxWidth){
+    var words = text.split(" ");
+    var lines = [], line = "";
+    for (var i=0;i<words.length;i++){
+      var test = line ? line + " " + words[i] : words[i];
+      if (c.measureText(test).width > maxWidth && line){
+        lines.push(line);
+        line = words[i];
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function drawCard(){
+    var c = ctx;
+    c.save();
+    c.clearRect(0,0,CARD_W,CARD_H);
+
+    // background gradient
+    var g = c.createLinearGradient(0,0,CARD_W,CARD_H);
+    g.addColorStop(0,"#FFD34E");
+    g.addColorStop(0.45,"#FF9A3D");
+    g.addColorStop(1,"#E8402A");
+    c.fillStyle = g;
+    c.fillRect(0,0,CARD_W,CARD_H);
+
+    // soft glow
+    var rg = c.createRadialGradient(CARD_W*0.2, CARD_H*0.12, 40, CARD_W*0.2, CARD_H*0.12, CARD_W*0.9);
+    rg.addColorStop(0,"rgba(255,255,255,.55)");
+    rg.addColorStop(1,"rgba(255,255,255,0)");
+    c.fillStyle = rg;
+    c.fillRect(0,0,CARD_W,CARD_H);
+
+    drawConfetti(c);
+
+    // cream panel
+    c.save();
+    c.shadowColor = "rgba(90,42,18,.28)";
+    c.shadowBlur = 40;
+    c.shadowOffsetY = 18;
+    c.fillStyle = "#FFF9F0";
+    roundRect(c, 46, 46, CARD_W-92, CARD_H-92, 70);
+    c.fill();
+    c.restore();
+
+    // logo
+    if (logo && logo.width){
+      var maxW = 560, maxH = 150;
+      var r = Math.min(maxW/logo.width, maxH/logo.height);
+      var lw = logo.width*r, lh = logo.height*r;
+      c.drawImage(logo, (CARD_W-lw)/2, 118, lw, lh);
+    } else {
+      c.fillStyle = "#E8402A";
+      c.textAlign = "center";
+      c.font = '900 96px Cairo, system-ui, sans-serif';
+      c.fillText("فريسكي", CARD_W/2, 230);
+    }
+
+    // photo
+    var cx = CARD_W/2, cy = 620, rad = 250;
+    // outer brand ring
+    c.beginPath(); c.arc(cx, cy, rad+22, 0, Math.PI*2);
+    c.fillStyle = "#FFC93C"; c.fill();
+    // white ring
+    c.beginPath(); c.arc(cx, cy, rad+10, 0, Math.PI*2);
+    c.fillStyle = "#fff"; c.fill();
+    if (photo){
+      drawCoverPhoto(c, photo, cx, cy, rad);
+    } else {
+      c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI*2);
+      c.fillStyle = "#F1E3D3"; c.fill();
+    }
+    // ring outline
+    c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI*2);
+    c.lineWidth = 4; c.strokeStyle = "rgba(58,31,23,.08)"; c.stroke();
+
+    // headline
+    c.textAlign = "center";
+    c.direction = "rtl";
+    c.fillStyle = "#E8402A";
+    c.font = '900 86px Cairo, system-ui, sans-serif';
+    c.fillText("إهداء من فريسكي", CARD_W/2, 1010);
+
+    // wish
+    c.fillStyle = "#4A2B22";
+    c.font = '700 44px Cairo, system-ui, sans-serif';
+    var lines = wrapText(c, WISHES[wishIndex], 830);
+    var y = 1092;
+    for (var i=0;i<lines.length && i<3;i++){
+      c.fillText(lines[i], CARD_W/2, y);
+      y += 62;
+    }
+
+    // divider dots
+    var dotsY = Math.min(y + 26, CARD_H - 132);
+    for (var d=-2; d<=2; d++){
+      c.beginPath();
+      c.arc(CARD_W/2 + d*26, dotsY, d === 0 ? 7 : 4.5, 0, Math.PI*2);
+      c.fillStyle = d === 0 ? "#FFC93C" : "rgba(232,64,42,.45)";
+      c.fill();
+    }
+
+    // footer
+    c.fillStyle = "#8A6252";
+    c.font = '700 32px Cairo, system-ui, sans-serif';
+    c.fillText("فريسكي • طنطا   #فريسكي", CARD_W/2, CARD_H - 72);
+
+    c.restore();
+  }
+
+  function render(){
+    show("result");
+    if (document.fonts && document.fonts.ready){
+      document.fonts.ready.then(drawCard).catch(drawCard);
+    }
+    drawCard();
+  }
+
+  /* ---------- output ---------- */
+  function canvasBlob(cb){
+    if (canvas.toBlob) canvas.toBlob(cb, "image/png");
+    else {
+      var data = canvas.toDataURL("image/png").split(",")[1];
+      var bin = atob(data), arr = new Uint8Array(bin.length);
+      for (var i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+      cb(new Blob([arr], {type:"image/png"}));
+    }
+  }
+
+  function download(){
+    if (busy) return;
+    busy = true;
+    canvasBlob(function(blob){
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "fresky-card.png";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        busy = false;
+      }, 1500);
+      toast("اتحفظ الكارت في صور تليفونك 🤍 (لو مش لاقيه، اضغط مطولاً على الصورة و«حفظ».)");
+    });
+  }
+
+  function share(){
+    if (busy) return;
+    busy = true;
+    canvasBlob(function(blob){
+      var file = null;
+      try { file = new File([blob], "fresky-card.png", { type:"image/png" }); } catch(e){ file = null; }
+      if (file && navigator.canShare && navigator.canShare({ files:[file] }) && navigator.share){
+        navigator.share({ files:[file], text:"كارت فريسكي 🎉" }).then(function(){
+          busy = false;
+        }).catch(function(err){
+          busy = false;
+          if (err && err.name === "AbortError") return;
+          download();
+        });
+      } else {
+        busy = false;
+        download();
+        toast("نزّلنا الكارت — افتح واتساب وابعته من الصور 📤");
+      }
+    });
+  }
+
+  /* ---------- wiring ---------- */
+  $("btnCam").addEventListener("click", openCamera);
+  $("btnUpload").addEventListener("click", function(){ fileInput.click(); });
+  $("btnSnap").addEventListener("click", snap);
+  $("btnFlip").addEventListener("click", function(){
+    facing = (facing === "user") ? "environment" : "user";
+    openCamera();
+  });
+  $("btnCancelCam").addEventListener("click", function(){ stopStream(); show("intro"); });
+  $("btnSave").addEventListener("click", download);
+  $("btnShare").addEventListener("click", share);
+  $("btnRetake").addEventListener("click", function(){ show("intro"); });
+  $("btnWish").addEventListener("click", function(){
+    wishIndex = (wishIndex + 1) % WISHES.length;
+    drawCard();
+  });
+  window.addEventListener("pagehide", stopStream);
+
+  loadLogo(function(){
+    // preload the Arabic font so canvas text renders with it
+    if (document.fonts && document.fonts.load){
+      Promise.all([
+        document.fonts.load('900 86px Cairo'),
+        document.fonts.load('700 44px Cairo')
+      ]).then(function(){ if (photo) drawCard(); }).catch(function(){});
+    }
+  });
+})();
+</script>
+</body>
+</html>
