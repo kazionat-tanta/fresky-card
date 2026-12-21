@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#E8402A">
+<meta name="theme-color" content="#0E9C92">
 <title>فريسكي — كارت السيلفي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --brand:#E8402A;
-    --brand-2:#FFC93C;
-    --deep:#3A1F17;
-    --cream:#FFF9F0;
+    --brand:#0E9C92;
+    --brand-deep:#0A5F5A;
+    --brand-2:#FFC94D;
+    --deep:#123330;
+    --cream:#FFFCF4;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;height:100%}
   body{
     font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
     background:
-      radial-gradient(120% 80% at 15% 0%,#FFE08A 0%,rgba(255,224,138,0) 60%),
-      radial-gradient(100% 70% at 90% 100%,#FF9A6B 0%,rgba(255,154,107,0) 55%),
-      linear-gradient(170deg,#FFC93C 0%,#FF9A3D 45%,#E8402A 100%);
+      radial-gradient(120% 80% at 15% 0%,#BFF2EA 0%,rgba(191,242,234,0) 60%),
+      radial-gradient(100% 70% at 90% 100%,#7FD9CF 0%,rgba(127,217,207,0) 55%),
+      linear-gradient(170deg,#8FE0D6 0%,#25B3A7 45%,#0A5F5A 100%);
     color:var(--deep);
     min-height:100dvh;
     padding:16px;
@@ -41,43 +42,43 @@
   }
   .logoWrap{display:flex;justify-content:center;margin-bottom:14px;min-height:76px;align-items:center}
   .logoWrap img{max-width:230px;max-height:86px;object-fit:contain;display:block}
-  .logoText{font-weight:900;font-size:44px;color:var(--brand);letter-spacing:-1px}
+  .logoText{font-weight:900;font-size:44px;color:var(--brand-deep);letter-spacing:-1px}
   h1{font-size:29px;line-height:1.35;margin:6px 0 8px;font-weight:900}
   h1 span{color:var(--brand)}
-  p.sub{font-size:16px;line-height:1.7;margin:0 0 22px;color:#6B4A3E}
+  p.sub{font-size:16px;line-height:1.7;margin:0 0 22px;color:#4C6663}
   .btn{
     display:flex;align-items:center;justify-content:center;gap:10px;
     width:100%;border:0;border-radius:20px;
     padding:17px 18px;font-family:inherit;font-size:19px;font-weight:900;
     cursor:pointer;transition:transform .12s ease, filter .12s ease;
     color:#fff;background:var(--brand);
-    box-shadow:0 10px 22px rgba(232,64,42,.32);
+    box-shadow:0 10px 22px rgba(14,156,146,.30);
   }
   .btn:active{transform:scale(.98)}
   .btn.ghost{
-    background:#fff;color:var(--brand);border:2px solid rgba(232,64,42,.25);
-    box-shadow:0 6px 16px rgba(58,31,23,.08);margin-top:12px;
+    background:#fff;color:var(--brand-deep);border:2px solid rgba(14,156,146,.30);
+    box-shadow:0 6px 16px rgba(18,51,48,.08);margin-top:12px;
   }
-  .btn.yellow{background:linear-gradient(180deg,#FFD34E,#FFB01F);color:#5A2A12;box-shadow:0 10px 22px rgba(255,176,31,.35)}
+  .btn.yellow{background:linear-gradient(180deg,#FFD86B,#F5B62B);color:#4A3208;box-shadow:0 10px 22px rgba(245,182,43,.35)}
   .btn:disabled{opacity:.55;filter:saturate(.6)}
   .btn.small{font-size:16px;padding:13px 14px;border-radius:16px}
   .row{display:flex;gap:10px}
   .row > *{flex:1}
-  .foot{font-size:12.5px;color:#8A6252;margin-top:16px;line-height:1.6}
+  .foot{font-size:12.5px;color:#5D7875;margin-top:16px;line-height:1.6}
 
   /* camera */
-  .camWrap{position:relative;background:#1b1310;border-radius:28px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 24px 60px rgba(58,31,23,.35)}
+  .camWrap{position:relative;background:#0E211F;border-radius:28px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 24px 60px rgba(18,51,48,.35)}
   #video{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1)}
   #video.nomirror{transform:none}
   .camHint{position:absolute;inset-inline:0;bottom:12px;text-align:center;color:#fff;font-size:13.5px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.6);padding:0 12px}
   .camBar{display:flex;gap:10px;margin-top:14px}
   .shutter{
     flex:1;border:0;border-radius:22px;padding:18px;font-family:inherit;font-size:20px;font-weight:900;color:#fff;
-    background:var(--brand);box-shadow:0 10px 22px rgba(232,64,42,.35);cursor:pointer;
+    background:var(--brand);box-shadow:0 10px 22px rgba(14,156,146,.32);cursor:pointer;
   }
   .iconBtn{
-    width:60px;border:0;border-radius:22px;background:#fff;color:var(--brand);font-size:22px;cursor:pointer;
-    box-shadow:0 6px 16px rgba(58,31,23,.12);display:flex;align-items:center;justify-content:center;
+    width:60px;border:0;border-radius:22px;background:#fff;color:var(--brand-deep);font-size:22px;cursor:pointer;
+    box-shadow:0 6px 16px rgba(18,51,48,.12);display:flex;align-items:center;justify-content:center;
   }
   /* result */
   .cardFrame{
@@ -88,7 +89,7 @@
   .actions{display:flex;flex-direction:column;gap:10px}
   .toast{
     position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
-    background:#2B1710;color:#fff;font-size:15px;font-weight:700;
+    background:#0F2A27;color:#fff;font-size:15px;font-weight:700;
     padding:13px 18px;border-radius:16px;max-width:88vw;text-align:center;
     opacity:0;pointer-events:none;transition:all .25s ease;z-index:50;line-height:1.6;
   }
@@ -138,7 +139,7 @@
         <button class="btn ghost small" id="btnRetake" type="button">🔄 صورة تانية</button>
       </div>
     </div>
-    <div class="foot" style="color:#FFE9D9;text-align:center">كارت من <b>فريسكي</b> — شاركنا سيلفيك 😄</div>
+    <div class="foot" style="color:#DDF6F1;text-align:center">كارت من <b>مطعم وكافيه فريسكي</b> — شاركنا سيلفيك 😄</div>
   </section>
 </div>
 
@@ -306,7 +307,7 @@
 
   function drawConfetti(c){
     var rnd = mulberry(20261221);
-    var colors = ["#E8402A","#FFC93C","#FF8A3D","#FF6F91","#4CC9A7","#7B61FF"];
+    var colors = ["#0A5F5A","#25B3A7","#8FE0D6","#FFC94D","#FF9E7A","#FFFFFF"];
     for (var i=0;i<46;i++){
       var x = rnd()*CARD_W, y = rnd()*CARD_H;
       var col = colors[Math.floor(rnd()*colors.length)];
@@ -366,9 +367,9 @@
 
     // background gradient
     var g = c.createLinearGradient(0,0,CARD_W,CARD_H);
-    g.addColorStop(0,"#FFD34E");
-    g.addColorStop(0.45,"#FF9A3D");
-    g.addColorStop(1,"#E8402A");
+    g.addColorStop(0,"#9BE6DC");
+    g.addColorStop(0.45,"#25B3A7");
+    g.addColorStop(1,"#0A5F5A");
     c.fillStyle = g;
     c.fillRect(0,0,CARD_W,CARD_H);
 
@@ -386,19 +387,19 @@
     c.shadowColor = "rgba(90,42,18,.28)";
     c.shadowBlur = 40;
     c.shadowOffsetY = 18;
-    c.fillStyle = "#FFF9F0";
+    c.fillStyle = "#FFFCF4";
     roundRect(c, 46, 46, CARD_W-92, CARD_H-92, 70);
     c.fill();
     c.restore();
 
     // logo
     if (logo && logo.width){
-      var maxW = 560, maxH = 150;
+      var maxW = 640, maxH = 200;
       var r = Math.min(maxW/logo.width, maxH/logo.height);
       var lw = logo.width*r, lh = logo.height*r;
       c.drawImage(logo, (CARD_W-lw)/2, 118, lw, lh);
     } else {
-      c.fillStyle = "#E8402A";
+      c.fillStyle = "#0A5F5A";
       c.textAlign = "center";
       c.font = '900 96px Cairo, system-ui, sans-serif';
       c.fillText("فريسكي", CARD_W/2, 230);
@@ -408,7 +409,7 @@
     var cx = CARD_W/2, cy = 600, rad = 240;
     // outer brand ring
     c.beginPath(); c.arc(cx, cy, rad+22, 0, Math.PI*2);
-    c.fillStyle = "#FFC93C"; c.fill();
+    c.fillStyle = "#FFC94D"; c.fill();
     // white ring
     c.beginPath(); c.arc(cx, cy, rad+10, 0, Math.PI*2);
     c.fillStyle = "#fff"; c.fill();
@@ -416,16 +417,16 @@
       drawCoverPhoto(c, photo, cx, cy, rad);
     } else {
       c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI*2);
-      c.fillStyle = "#F1E3D3"; c.fill();
+      c.fillStyle = "#E8F1EE"; c.fill();
     }
     // ring outline
     c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI*2);
-    c.lineWidth = 4; c.strokeStyle = "rgba(58,31,23,.08)"; c.stroke();
+    c.lineWidth = 4; c.strokeStyle = "rgba(18,51,48,.10)"; c.stroke();
 
     // headline: auto-fit to one line with a wide side margin (>=130px each side)
     c.textAlign = "center";
     c.direction = "rtl";
-    c.fillStyle = "#E8402A";
+    c.fillStyle = "#0A5F5A";
     var HEAD = "إهداء من فريسكي";
     var hs = 84;
     c.font = '900 ' + hs + 'px Cairo, system-ui, sans-serif';
@@ -436,7 +437,7 @@
     c.fillText(HEAD, CARD_W/2, 985);
 
     // wish
-    c.fillStyle = "#4A2B22";
+    c.fillStyle = "#24322F";
     c.font = '700 42px Cairo, system-ui, sans-serif';
     var lines = wrapText(c, WISHES[wishIndex], 820);
     var y = 1075;
@@ -452,14 +453,14 @@
     for (var d=-2; d<=2; d++){
       c.beginPath();
       c.arc(CARD_W/2 + d*26, dotsY, d === 0 ? 7 : 4.5, 0, Math.PI*2);
-      c.fillStyle = d === 0 ? "#FFC93C" : "rgba(232,64,42,.45)";
+      c.fillStyle = d === 0 ? "#FFC94D" : "rgba(10,95,90,.40)";
       c.fill();
     }
 
     // footer: kept clear of the card's bottom edge
-    c.fillStyle = "#8A6252";
-    c.font = '700 32px Cairo, system-ui, sans-serif';
-    c.fillText("فريسكي • طنطا   #فريسكي", CARD_W/2, 1250);
+    c.fillStyle = "#6E807C";
+    c.font = '700 29px Cairo, system-ui, sans-serif';
+    c.fillText("مطعم وكافيه فريسكي • طنطا • 01207775550", CARD_W/2, 1248);
 
     c.restore();
   }
